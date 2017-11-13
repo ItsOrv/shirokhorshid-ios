@@ -18,8 +18,6 @@
  */
 
 #import <UIKit/UIKit.h>
-#import "MPInterstitialAdController.h"
-#import "MainViewController.h"
 
 @interface AppDelegate : UIResponder <UIApplicationDelegate>
 
@@ -27,7 +25,12 @@
 
 + (AppDelegate *)sharedAppDelegate;
 + (BOOL)isRunningUITest;
-- (MainViewController *)getMainViewController;
+
+/* Ads */
+- (UIViewController *)getAdsPresentingViewController;
+- (void)launchScreenFinished;
+
+/* Reloads MainViewController. Used after a settings change. */
 - (void)reloadMainViewController;
 
 @end
