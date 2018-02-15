@@ -19,10 +19,10 @@
 
 #import "BasePacketTunnelProvider.h"
 
-// PsiphonTunnel Errors
-FOUNDATION_EXTERN NSString *_Nonnull const PsiphonTunnelErrorDomain;
+// PsiphonTunnel Subscription Errors
+FOUNDATION_EXTERN NSString *_Nonnull const PsiphonTunnelSubscriptionErrorDomain;
 
-typedef NS_ERROR_ENUM(PsiphonTunnelErrorDomain, PacketTunnelProviderErrorCode) {
+typedef NS_ERROR_ENUM(PsiphonTunnelSubscriptionErrorDomain, PacketTunnelProviderErrorCode) {
     PsiphonTunnelErrorSubscriptionExpired = 1,
     PsiphonTunnelErrorSubscriptionBadClock = 2,
     PsiphonTunnelErrorSubscriptionInvalidReceipt = 3,
