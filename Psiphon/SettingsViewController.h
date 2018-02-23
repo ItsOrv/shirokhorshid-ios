@@ -18,10 +18,9 @@
  */
 
 #import "PsiphonSettingsViewController.h"
-// Specifier keys for cells in settings menu
-#define kSettingsSubscription           @"settingsSubscription"
-#define kVpnOnDemand                    @"vpnOnDemand"
-#define kVpnOnDemandSettingHasChanged   @"kVpnOnDemandSettingHasChanged"
+#import "UserDefaults.h"
+
+FOUNDATION_EXPORT UserDefaultsKey const SettingsConnectOnDemandBoolKey;
 
 @interface SettingsViewController : PsiphonSettingsViewController
 
