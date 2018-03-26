@@ -17,11 +17,10 @@
  *
  */
 
-#import <PsiphonTunnel/PsiphonTunnel.h>
 #import <UIKit/UIKit.h>
 #import "SettingsViewController.h"
 
-@interface MainViewController : UIViewController <PsiphonSettingsViewControllerDelegate, TunneledAppDelegate>
+@interface MainViewController : UIViewController <PsiphonSettingsViewControllerDelegate>
 
 @property (nonatomic) BOOL openSettingImmediatelyOnViewDidAppear;
 
