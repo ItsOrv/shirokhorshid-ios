@@ -20,6 +20,6 @@
 #import <UIKit/UIKit.h>
 #import "PsiCashClientModel.h"
 
-@interface PsiCashBalanceView : UIView <PsiCashClientModelReceiver>
+@interface PsiCashBalanceView : UIButton <PsiCashClientModelReceiver>
 @end
 
