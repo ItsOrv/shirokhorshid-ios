@@ -33,6 +33,7 @@
 
 @implementation PsiCashBalanceView {
     UIView *containerView;
+    NSTimer *animationTimer;
 }
 
 -(id)initWithFrame:(CGRect)frame {
@@ -111,30 +112,58 @@
     [_coin.trailingAnchor constraintEqualToAnchor:_balance.leadingAnchor constant:-10].active = YES;
 }
 
-- (void)earnAnimation {
-    CABasicAnimation *animation =
-    [CABasicAnimation animationWithKeyPath:@"position"];
-    [animation setDuration:0.1];
-    [animation setRepeatCount:1];
-    [animation setAutoreverses:YES];
-    [animation setRemovedOnCompletion:YES];
+- (NSTimer*)animateBalanceChangeFrom:(NSNumber*)previousBalance toNewBalance:(NSNumber*)newBalance {
+    NSComparisonResult equality = [previousBalance compare:newBalance];
+    if (equality == NSOrderedSame) {
+        return nil; // nothing to animate
+    }
 
-    [animation setFromValue:[NSValue valueWithCGPoint:
-                             CGPointMake([_coin center].x, [_coin center].y)]];
-    [animation setToValue:[NSValue valueWithCGPoint:
-                           CGPointMake([_coin center].x, [_coin center].y - 10.f)]];
+    __block double currentBalance = previousBalance.doubleValue;
+    double chunks = equality == NSOrderedAscending ? 1e9 : -1e9;
+    double balanceDiff = newBalance.doubleValue - currentBalance;
 
-    [[_coin layer] addAnimation:animation forKey:@"position"];
+    NSTimeInterval animationTime = 1;
+    NSTimeInterval animationIntervals = (animationTime * chunks) / balanceDiff;
+    NSTimeInterval minAnimationInterval = 0.01;
+
+    if (animationIntervals < minAnimationInterval) {
+        chunks = 1e9 * roundf((balanceDiff * minAnimationInterval) / (animationTime * 1e9));
+        animationIntervals = minAnimationInterval;
+    }
+
+    return [NSTimer scheduledTimerWithTimeInterval:animationIntervals repeats:YES block:^(NSTimer * _Nonnull timer) {
+        currentBalance += chunks;
+        _balance.text = [PsiCashClientModel formattedBalance:[NSNumber numberWithDouble:currentBalance]];
+
+        BOOL done = FALSE;
+        if (chunks >= 0 && currentBalance >= self.model.balance.doubleValue) {
+            done = TRUE;
+        } else if (chunks < 0 && currentBalance <= self.model.balance.doubleValue) {
+            done = TRUE;
+        }
+
+        if (done) {
+            _balance.text = [PsiCashClientModel formattedBalance:self.model.balance];
+            [timer invalidate];
+        }
+    }];
 }
 
 #pragma mark - State Changes
 
 - (void)bindWithModel:(PsiCashClientModel*)clientModel {
+    NSNumber *previousBalance = self.model.balance;
     self.model = clientModel;
 
     if ([self.model hasAuthPackage]) {
         if ([self.model.authPackage hasIndicatorToken]) {
-            _balance.text = [PsiCashClientModel formattedBalance:clientModel.balance];
+            if (previousBalance == nil) {
+                _balance.text = [PsiCashClientModel formattedBalance:clientModel.balance];
+            } else {
+                _balance.text = [PsiCashClientModel formattedBalance:previousBalance];
+                [animationTimer invalidate];
+                animationTimer = [self animateBalanceChangeFrom:previousBalance toNewBalance:clientModel.balance];
+            }
         } else {
             // First launch: the user has no indicator token
             _balance.text = [PsiCashClientModel formattedBalance:[NSNumber numberWithInteger:0]];
