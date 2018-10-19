@@ -23,8 +23,6 @@
 NS_ASSUME_NONNULL_BEGIN
 
 @interface DebugToolboxViewController : UIViewController <UITableViewDelegate, UITableViewDataSource>
-
-
 @end
 
 NS_ASSUME_NONNULL_END
