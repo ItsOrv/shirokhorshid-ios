@@ -21,5 +21,7 @@
 #import "PsiCashClientModel.h"
 
 @interface PsiCashRewardedVideoButton : UIButton
+
 - (void)videoReady:(BOOL)ready;
+
 @end
