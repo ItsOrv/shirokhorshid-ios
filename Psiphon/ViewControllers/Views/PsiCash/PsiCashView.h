@@ -20,16 +20,21 @@
 #import <UIKit/UIKit.h>
 #import "PsiCashBalanceView.h"
 #import "PsiCashClientModel.h"
-#import "PsiCashRewardedVideoButton.h"
 #import "PsiCashSpeedBoostMeterView.h"
+#import "RoyalSkyButton.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
 @interface PsiCashView : UIView <PsiCashClientModelReceiver>
-@property (strong, readonly, nonatomic) PsiCashBalanceView *balance;
-@property (strong, readonly, nonatomic) PsiCashSpeedBoostMeterView *meter;
-@property (strong, readonly, nonatomic) PsiCashRewardedVideoButton *rewardedVideoButton;
-+ (void)animateBalanceChangeOf:(NSNumber*)delta withPsiCashView:(PsiCashView*)psiCashView inParentView:(UIView*)parentView;
+
+@property (nonatomic, readonly) PsiCashBalanceView *balance;
+@property (nonatomic, readonly) PsiCashSpeedBoostMeterView *meter;
+@property (nonatomic, readonly) RoyalSkyButton *rewardedVideoButton;
+
++ (void)animateBalanceChangeOf:(NSNumber*)delta
+               withPsiCashView:(PsiCashView*)psiCashView
+                  inParentView:(UIView*)parentView;
+
 @end
 
 NS_ASSUME_NONNULL_END
