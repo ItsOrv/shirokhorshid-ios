@@ -26,13 +26,18 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, readonly) UILabel *titleLabel;
 
-@property (nonatomic, readonly) NSString *currentTitle;
+@property (nonatomic, readonly, nullable) NSString *currentTitle;
+
+@property (nonatomic, assign) BOOL shadow;
+@property (nonatomic, assign) CGFloat fontSize;
+
+- (instancetype)initForAutoLayout;
+
+- (void)autoLayoutInit;
 
 - (void)setTitle:(NSString *)title;
 
 - (void)setTitle:(NSString *)title forState:(UIControlState)controlState;
-
-
 
 @end
 
