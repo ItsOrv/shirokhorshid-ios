@@ -29,6 +29,18 @@ NS_ASSUME_NONNULL_BEGIN
 
 + (instancetype)createWithCode:(NSString *)code andLocalDescription:(NSString *)localDescription;
 
+/**
+ * Returns currently selected language.
+ * It defaults to English if no language was previously selected,
+ * or if the previous language is no longer supported.
+ */
++ (Language *)currentLang;
+
+/**
+ * Stores currently selected language.
+ */
++ (void)setCurrentLang:(Language *)lang;
+
 @end
 
 @interface SupportedLanguages : NSObject
