@@ -23,3 +23,6 @@
 
 KeyedDataStoreKey const LastAuthIDKey = @"LastAuthID";
 KeyedDataStoreKey const LastAuthAccessTypeKey = @"LastAuthAccessType";
+
+KeyedDataStoreKey const ExtensionStartTimeKey = @"PersistentJetsamData.ExtensionStartTimeNSDateKey";
+KeyedDataStoreKey const TickerTimeKey = @"PersistentJetsamData.TickerTimeNSDateKey";
