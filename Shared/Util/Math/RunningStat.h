@@ -18,6 +18,8 @@
  */
 
 #import <Foundation/Foundation.h>
+#import "RunningMinMax.h"
+#import "RunningStdev.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
@@ -25,32 +27,30 @@ FOUNDATION_EXPORT NSErrorDomain const RunningStatErrorDomain;
 
 typedef NS_ERROR_ENUM(RunningStatErrorDomain, RunningStatErrorCode) {
     RunningStatErrorIntegerOverflow = 1,
-    RunningStatErrorDoubleOverflow  = 2,
+    RunningStatErrorStdev = 2
 };
 
 @interface RunningStat : NSObject <NSCopying, NSCoding, NSSecureCoding>
 
 @property (readonly, nonatomic, assign) int count;
 
-@property (readonly, nonatomic, assign) double mean;
-@property (readonly, nonatomic, assign) double old_mean;
+- (instancetype)init NS_UNAVAILABLE;
+- (instancetype)initWithValue:(double)x;
 
- // sum of squares of differences from the current mean
-@property (readonly, nonatomic, assign) double m2_s;
-@property (readonly, nonatomic, assign) double old_m2_s;
-
-@property (readonly, nonatomic, assign) NSTimeInterval min;
-@property (readonly, nonatomic, assign) NSTimeInterval max;
-
-- (NSError*)addValue:(double)x;
+- (NSError *_Nullable)addValue:(double)x;
 
 - (double)stdev;
 
 - (double)variance;
+
+- (double)mean;
+
+- (double)min;
+
+- (double)max;
 
 - (BOOL)isEqualToRunningStat:(RunningStat*)stat;
 
 @end
 
 NS_ASSUME_NONNULL_END
-
