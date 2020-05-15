@@ -26,7 +26,7 @@ NS_ASSUME_NONNULL_BEGIN
 @interface JetsamEvent : NSObject <NSCoding, NSSecureCoding, JSONCodable> 
 
 @property (readonly, nonatomic, strong) NSString *appVersion;
-@property (readonly, nonatomic, assign) NSTimeInterval runningTime;
+@property (readonly, nonatomic, assign) NSTimeInterval runningTime; // epoch time
 @property (readonly, nonatomic, assign) NSTimeInterval jetsamDate; // epoch time
 
 + (instancetype)jetsamEventWithAppVersion:(NSString*)appVersion
