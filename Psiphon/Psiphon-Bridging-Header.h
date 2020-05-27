@@ -35,7 +35,6 @@
 #import "Notifier.h"
 #import "AppDelegate.h"
 #import "PsiFeedbackLogger.h"
-#include "timestamp.h"
 #import <PsiphonTunnel/Reachability.h>
 
 // UI
