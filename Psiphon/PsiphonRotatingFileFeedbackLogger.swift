@@ -26,7 +26,7 @@ final class PsiphonRotatingFileFeedbackLogHandler: FeedbackLogHandler {
         PsiFeedbackLogger.fatalError(withType: type, message: message)
     }
     
-    func feedbackLog(level: LogLevel, type: String, message: String) {
+    func feedbackLog(level: NonFatalLogLevel, type: String, message: String) {
         switch level {
         case .info:
             PsiFeedbackLogger.info(withType: type, message: message)
