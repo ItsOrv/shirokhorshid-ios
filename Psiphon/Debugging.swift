@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018, Psiphon Inc.
+ * Copyright (c) 2020, Psiphon Inc.
  * All rights reserved.
  *
  * This program is free software: you can redistribute it and/or modify
@@ -17,15 +17,11 @@
  *
  */
 
-#import <Foundation/Foundation.h>
-#import "AdManager.h"
+import Foundation
+import PsiApi
 
-NS_ASSUME_NONNULL_BEGIN
-
-@interface AdMobInterstitialAdControllerWrapper : NSObject <AdControllerWrapperProtocol>
-
-- (instancetype)initWithAdUnitID:(NSString *)adUnitID withTag:(AdControllerTag)tag;
-
-@end
-
-NS_ASSUME_NONNULL_END
+#if DEBUG
+let adMobTestDeviceIdentifiers: [String] = []
+#else
+let adMobTestDeviceIdentifiers: [String] = []
+#endif
