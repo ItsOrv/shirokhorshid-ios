@@ -21,7 +21,7 @@ import Foundation
 import PsiApi
 
 #if DEBUG
-let adMobTestDeviceIdentifiers: [String] = []
+let adMobTestDeviceIdentifiers: [String] = ["6c6ae82d1df714bdd475d46562ffa1fc"]
 #else
 let adMobTestDeviceIdentifiers: [String] = []
 #endif
